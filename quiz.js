@@ -1,13 +1,14 @@
 (function () {
   var cleanup = function () {};
   var CATS = [['ch', 'Schweiz'], ['aw', 'Wissen'], ['nt', 'Natur'], ['tp', 'Technik']];
+  var LV = { k: 'Kinder', m: 'Mittel', e: 'Erwachsene' };
   var NAMES = { ch: 'Schweiz & Geografie', aw: 'Allgemeinwissen', nt: 'Natur & Tiere', tp: 'Technik & Physik' };
   registerGame({
     id: 'quiz', icon: '❓', title: 'Quiz', desc: 'Fragen aus Schweiz, Wissen, Natur und Technik – für Gross und Klein.',
     stop: function () { cleanup(); },
     start: function (el) {
       cleanup();
-      var ID = 'quiz', N = 10, kids = store.get('quiz_kids', false), cats = store.get('quiz_cats', ['ch', 'aw', 'nt', 'tp']);
+      var ID = 'quiz', N = 10, level = store.get('quiz_level', store.get('quiz_kids', false) ? 'k' : 'e'), cats = store.get('quiz_cats', ['ch', 'aw', 'nt', 'tp']);
       var score = 0, no = 0, list = [], cur = null, answers = [], state = 'ready', joker = true, locked = false;
       el.innerHTML = '<div class="top"><div class="pts"><span data-score>0</span><small>Punkte</small></div><div class="meta">Frage <span data-no>0</span>/<span data-n>10</span><br>Rekord: <span data-best></span></div></div>' +
         '<div class="row" data-cats></div><div class="row"><button class="alt" data-mode></button></div>' +
@@ -15,7 +16,7 @@
         '<div class="row"><button class="alt hide" data-joker>Joker 50:50</button><button data-next style="flex:2">Start</button></div>';
       var q = function (s) { return el.querySelector(s); }, stage = q('[data-q]'), ansEl = q('[data-ans]'), msg = q('[data-msg]'), nextBtn = q('[data-next]'), jokerBtn = q('[data-joker]');
       var POOL = window.QUIZ_FRAGEN || [];
-      function pool() { var lv = kids ? 'k' : 'e'; return POOL.filter(function (f) { return f[1] === lv && cats.indexOf(f[0]) >= 0; }); }
+      function pool() { return POOL.filter(function (f) { return f[1] === level && cats.indexOf(f[0]) >= 0; }); }
       function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
       function head() { q('[data-score]').textContent = score; q('[data-no]').textContent = no; q('[data-n]').textContent = list.length || N; q('[data-best]').textContent = fmt(store.get('best_' + ID, 0)); }
       function settings() {
@@ -30,13 +31,13 @@
           };
           cr.appendChild(b);
         });
-        var m = q('[data-mode]'); m.textContent = 'Modus: ' + (kids ? 'Kinder' : 'Erwachsene') + ' (umschalten)'; m.disabled = !open;
-        m.onclick = function () { kids = !kids; store.set('quiz_kids', kids); ready(); };
+        var m = q('[data-mode]'); m.textContent = 'Stufe: ' + LV[level] + ' (umschalten)'; m.disabled = !open;
+        m.onclick = function () { level = level === 'k' ? 'm' : level === 'm' ? 'e' : 'k'; store.set('quiz_level', level); ready(); };
       }
       function ready() {
         state = 'ready'; settings(); ansEl.innerHTML = ''; jokerBtn.classList.add('hide'); nextBtn.textContent = 'Start'; nextBtn.classList.remove('hide');
         var n = pool().length;
-        stage.innerHTML = '<div class="big">Bereit?</div><div>' + (kids ? 'Kinder' : 'Erwachsene') + ' · ' + Math.min(N, n) + ' Fragen aus ' + n + ' möglichen</div>';
+        stage.innerHTML = '<div class="big">Bereit?</div><div>' + LV[level] + ' · ' + Math.min(N, n) + ' Fragen aus ' + n + ' möglichen</div>';
         msg.textContent = n ? '' : 'Für diese Auswahl gibt es keine Fragen.'; msg.className = 'msg'; score = 0; no = 0; list = []; head();
       }
       function begin() {
@@ -52,7 +53,7 @@
           b.onclick = function () { pick(i); }; ansEl.appendChild(b);
         });
         msg.textContent = ''; msg.className = 'msg'; nextBtn.classList.add('hide');
-        jokerBtn.classList.remove('hide'); jokerBtn.disabled = !joker; head();
+        jokerBtn.classList.remove('hide'); jokerBtn.disabled = !joker; jokerBtn.textContent = joker ? 'Joker 50:50' : 'Joker verbraucht'; head();
       }
       function pick(i) {
         if (locked) return; locked = true;
@@ -75,7 +76,8 @@
       jokerBtn.onclick = function () {
         if (!joker || locked) return; joker = false; jokerBtn.disabled = true;
         var wrong = []; answers.forEach(function (a, i) { if (a !== cur[3]) wrong.push(i); });
-        shuffle(wrong).slice(0, 2).forEach(function (i) { ansEl.children[i].classList.add('gone'); });
+        shuffle(wrong).slice(0, 2).forEach(function (i) { ansEl.children[i].style.display = 'none'; });
+        jokerBtn.textContent = 'Joker verbraucht'; msg.textContent = '50:50: Zwei falsche Antworten wurden entfernt.'; msg.className = 'msg';
       };
       el._dbg = function () { return { cur: cur, answers: answers, state: state, n: pool().length }; };
       cleanup = function () {};
