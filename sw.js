@@ -1,7 +1,7 @@
 // Service Worker: Offline-Betrieb. Neue Spiele-Dateien unten in FILES eintragen.
-const V = 'mg-v12';
+const V = 'mg-v15';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
-  'higher-lower.js', 'time-guess.js', 'blitz-tippen.js', 'kopfrechnen.js', 'farbe-wort.js', 'memory.js', 'zahlenfolge.js', 'schiebepuzzle.js', 'binaer.js', 'programm.js', 'safe.js', 'roehren.js', 'lightsout.js', 'wortsuche.js', 'hasenlauf.js', 'primzahl.js', 'wippe.js', 'schwimmt.js', 'fragen.js', 'quiz.js', 'karten.jpg', 'icon-192.png', 'icon-512.png'];
+  'higher-lower.js', 'time-guess.js', 'blitz-tippen.js', 'kopfrechnen.js', 'farbe-wort.js', 'memory.js', 'zahlenfolge.js', 'schiebepuzzle.js', 'binaer.js', 'programm.js', 'safe.js', 'roehren.js', 'lightsout.js', 'wortsuche.js', 'hasenlauf.js', 'primzahl.js', 'wippe.js', 'schwimmt.js', 'fragen.js', 'quiz.js', 'g2048.js', 'sudoku.js', 'mach24.js', 'viergewinnt.js', 'wasserkruege.js', 'maulwurf.js', 'merken.js', 'karten.jpg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
