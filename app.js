@@ -37,7 +37,7 @@
     games.filter(function (g) { return cur === 'all' || catsOf(g).indexOf(cur) >= 0; }).forEach(function (g) {
       var a = document.createElement('a');
       a.className = 'tile'; a.href = '#' + g.id;
-      a.innerHTML = '<strong>' + g.icon + ' ' + g.title + '</strong><span>' + g.desc + '</span><small>Rekord: ' + fmt(store.get('best_' + g.id, 0)) + '</small>';
+      a.innerHTML = '<strong>' + g.icon + ' ' + g.title + '</strong><span>' + g.desc + '</span><small>' + (g.note || ('Rekord: ' + fmt(store.get('best_' + g.id, 0)))) + '</small>';
       grid.appendChild(a);
     });
   }

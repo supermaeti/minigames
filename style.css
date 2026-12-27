@@ -147,3 +147,13 @@ button.sm{font-size:14px;padding:10px 2px}
 .sp4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mp{aspect-ratio:1.3;border-radius:16px;opacity:.5;padding:0;flex:none;border:0;transition:opacity .1s}
 .mp.on{opacity:1;filter:brightness(1.25)}
+.sn{width:100%;aspect-ratio:1;display:block;background:var(--card);border:2px solid var(--line);border-radius:12px;touch-action:none}
+.dp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dp button{font-size:22px;padding:14px 0}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dbtn{height:180px;font-size:28px;font-weight:700;border-radius:18px;line-height:1.35;flex:none;color:#fff;touch-action:manipulation;transition:opacity .1s}
+.dbtn.p0{background:#c0392b;border-color:#c0392b}
+.dbtn.p1{background:#2f6fdf;border-color:#2f6fdf;transform:rotate(180deg)}
+.dbtn.wait{opacity:.5}
+.dbtn small{display:block;font-size:15px;font-weight:400}
+.dmsg{min-height:22px}
